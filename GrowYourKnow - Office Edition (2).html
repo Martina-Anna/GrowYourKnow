@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GrowYourKnow - Office Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4f8;--card:#fff;--ink:#17212f;--mute:#5b6778;--acc:#2457d6;--accink:#fff;--ok:#1f8a4c;--okbg:#e3f5ea;--bad:#c4372c;--badbg:#fbe9e7;--hl:#ffd84a;--line:#d5dce6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1622;--card:#192233;--ink:#e8edf5;--mute:#98a4b8;--acc:#6c93ff;--accink:#0f1622;--ok:#59d08a;--okbg:#14301f;--bad:#ff8a7e;--badbg:#3a1b18;--line:#2c3850;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1622;--card:#192233;--ink:#e8edf5;--mute:#98a4b8;--acc:#6c93ff;--accink:#0f1622;--ok:#59d08a;--okbg:#14301f;--bad:#ff8a7e;--badbg:#3a1b18;--line:#2c3850;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,b,.stamp{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+#app{max-width:640px;margin:0 auto;padding:0 16px 40px}
+header{display:flex;align-items:center;gap:12px;padding:14px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+header b{flex:1;font-size:18px}
+.back,.link{background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;padding:6px 0}
+.pts{background:var(--hl);color:#17212f;border-radius:99px;padding:2px 12px;font-weight:700;font-size:14px}
+.hero{padding:28px 0 12px}
+.hero h1{font-size:36px;line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+.hero p{margin:0 0 16px;color:var(--mute);max-width:46ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:14px}
+.stats b{color:var(--ink);font-size:20px}
+.modes{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font:inherit;cursor:pointer}
+.mode:hover,.opt:hover:not(:disabled){border-color:var(--acc)}
+.mode small{color:var(--mute)}
+.ic{font-size:28px}
+.foot{color:var(--mute);font-size:13px;margin-top:24px}
+.mail{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:6px 14px 14px 6px;padding:16px;margin-bottom:14px}
+.mail small{color:var(--mute)}
+.mail p{margin:6px 0 10px;font-size:18px}
+.opts{display:grid;gap:10px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.btn{background:var(--acc);color:var(--accink);border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
+.help{background:var(--card);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px;margin:8px 0}
+.help p{margin:6px 0}
+.mute{color:var(--mute)}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.stamp{display:inline-block;border:3px solid currentColor;border-radius:8px;padding:0 10px;font-weight:800;transform:rotate(-4deg);margin-bottom:6px}
+.fb.ok .stamp{color:var(--ok)}.fb.no .stamp{color:var(--bad)}
+.hint{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{min-height:92px;border-radius:12px;border:2px solid var(--line);background:var(--acc);color:var(--accink);font:inherit;font-size:14px;padding:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
+.card.up{background:var(--card);color:var(--ink)}
+.card.done{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.line{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600}
+.slot{background:none;border:2px dashed var(--acc);border-radius:10px;color:var(--acc);padding:6px;font:inherit;cursor:pointer}
+.end{text-align:center;padding:40px 0}
+.end h2{font-size:30px;margin:0 0 6px}
+.btn:disabled{opacity:.4;cursor:default}
+.scale{display:flex;gap:8px;margin-top:8px}
+.sc{flex:1;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 0;font:inherit;font-weight:700;cursor:pointer}
+.sc.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.opt.skip{color:var(--mute);font-weight:500}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const D=[
+{id:'anfrage',t:'Angebotsanfrage',nl:'offerteaanvraag',p:'Ein Kunde fragt: Was kostet das? Er bittet um einen Preis.',e:'Der Kunde schickt eine Angebotsanfrage für zehn Fahrräder.',w:'Angebot + s + Anfrage',h:['Ich stehe am Anfang eines Kaufs.','Ein Kunde schickt mich an das Unternehmen, noch bevor er etwas kauft.','Mit mir bittet der Kunde um einen Preis.']},
+{id:'angebot',t:'Angebot',nl:'offerte',p:'Das Unternehmen nennt dem Kunden einen Preis, bevor der Kunde etwas kauft.',e:'Wir schicken Ihnen heute noch ein Angebot.',h:['Ich komme vom Unternehmen und gehe zum Kunden.','In mir steht ein Preis, aber der Kunde hat noch nichts bestellt.','Ich bin die Antwort auf eine Anfrage.']},
+{id:'bestellung',t:'Bestellung',nl:'bestelling',p:'Der Kunde sagt: Ja, ich will das kaufen.',e:'Der Kunde gibt eine Bestellung über zehn Fahrräder auf.',h:['Ich komme vom Kunden.','Mit mir sagt der Kunde Ja zum Angebot.','Nach mir bereitet das Unternehmen den Auftrag vor.']},
+{id:'ab',t:'Auftragsbestätigung',nl:'orderbevestiging',p:'Das Unternehmen schreibt zurück: Wir haben Ihre Bestellung erhalten. Das ist vereinbart.',e:'Der Kunde bekommt sofort eine Auftragsbestätigung per E-Mail.',w:'Auftrag + s + Bestätigung',h:['Ich komme vom Unternehmen und gehe zum Kunden.','Ich komme, nachdem der Kunde bestellt hat.','In mir steht, was vereinbart wurde, zum Beispiel Produkt, Preis und Lieferzeit.']},
+{id:'lieferschein',t:'Lieferschein',nl:'pakbon',p:'Ein Blatt, das beim Paket liegt. Darauf steht, was im Paket ist.',e:'Prüfe den Inhalt des Pakets mit dem Lieferschein.',w:'Liefer + schein',h:['Ich gehöre zur Lieferung.','Ich zeige, was im Paket sein sollte.','Auf mir steht kein Betrag, ich bin keine Rechnung.']},
+{id:'rechnung',t:'Rechnung',nl:'factuur',p:'Hier steht, wie viel der Kunde bezahlen muss.',e:'Die Rechnung muss innerhalb von 30 Tagen bezahlt werden.',h:['Ich komme vom Unternehmen und gehe zum Kunden.','Mit mir bittet das Unternehmen um Geld.','Auf mir stehen Betrag, Umsatzsteuer und Zahlungsziel.']},
+{id:'ziel',t:'Zahlungsziel',nl:'betalingstermijn',p:'Die Zeit, in der der Kunde bezahlen muss, zum Beispiel 30 Tage.',e:'Das Zahlungsziel beträgt 14 Tage nach Rechnungsdatum.',w:'Zahlung + s + Ziel',h:['Ich bin kein Dokument, sondern ein Zeitraum.','Ich stehe meistens auf der Rechnung.','Wenn ich vorbei bin und nicht bezahlt wurde, ist der Kunde zu spät.']},
+{id:'erinnerung',t:'Zahlungserinnerung',nl:'betalingsherinnering',p:'Eine freundliche Nachricht: Sie haben noch nicht bezahlt.',e:'Nach zwei Wochen schickt das Unternehmen eine Zahlungserinnerung.',w:'Zahlung + s + Erinnerung',h:['Ich komme, wenn das Zahlungsziel vorbei ist.','Ich bin freundlich und nicht streng.','Ich bin der erste Schritt, wenn ein Kunde zu spät zahlt.']},
+{id:'mahnung',t:'Mahnung',nl:'aanmaning',p:'Ein strengerer Brief: Bitte zahlen Sie innerhalb weniger Tage.',e:'Wenn der Kunde weiter nicht zahlt, folgt eine Mahnung.',h:['Ich komme nach der Zahlungserinnerung.','Ich bin ernster als eine Erinnerung.','Ich setze dem Kunden eine neue, kurze Frist.']},
+{id:'letzte',t:'Letzte Mahnung',nl:'ingebrekestelling',p:'Ein sehr förmlicher Brief: Sie sind im Verzug. Zahlen Sie jetzt, sonst folgen weitere Schritte.',e:'Nach der ersten Mahnung folgt die letzte Mahnung.',h:['Ich bin ein sehr förmlicher Brief.','Ich komme nach der Mahnung.','Danach kann das Unternehmen weitere Schritte einleiten, zum Beispiel ein Inkassounternehmen beauftragen.']},
+{id:'gutschrift',t:'Gutschrift',nl:'creditnota',p:'Ein Dokument, mit dem ein Betrag verringert oder zurückgegeben wird, zum Beispiel nach einer Rücksendung.',e:'Das Fahrrad kam kaputt zurück, deshalb bekommt der Kunde eine Gutschrift.',w:'Gut + schrift',h:['Ich korrigiere eine Rechnung.','Ich komme oft nach einer Rücksendung oder einem Fehler.','Mit mir bekommt der Kunde Geld zurück oder muss weniger zahlen.']},
+{id:'steuer',t:'Umsatzsteuer',nl:'btw',p:'Eine Steuer, die im Preis steckt. Das Unternehmen gibt sie an den Staat weiter. Man sagt auch Mehrwertsteuer.',e:'Auf der Rechnung steht der Betrag mit und ohne Umsatzsteuer.',w:'Umsatz + steuer',h:['Ich stecke in fast jedem Preis, den der Kunde zahlt.','Das Unternehmen behält mich nicht, sondern gibt mich weiter.','Ich gehe an den Staat.']}
+];
+const byId=Object.fromEntries(D.map(d=>[d.id,d]));
+const SEQ=[{t:'Von der Anfrage bis zur Rechnung',o:['anfrage','angebot','bestellung','ab','lieferschein','rechnung']},{t:'Der Kunde zahlt zu spät',o:['rechnung','ziel','erinnerung','mahnung','letzte']}];
+const SIM=[
+['Ein Kunde fragt per E-Mail, was zehn Fahrräder kosten.','angebot','Welches Dokument schickst du zurück?',['angebot','rechnung','lieferschein']],
+['Der Kunde sagt Ja.','ab','Welches Dokument schickst du jetzt?',['ab','gutschrift','mahnung']],
+['Das Paket geht auf den Weg.','lieferschein','Was legst du ins Paket?',['lieferschein','angebot','erinnerung']],
+['Nach 30 Tagen ist noch nicht bezahlt.','erinnerung','Was schickst du als Erstes?',['erinnerung','letzte','gutschrift']],
+['Der Kunde schickt ein kaputtes Fahrrad zurück.','gutschrift','Wie korrigierst du die Rechnung?',['gutschrift','angebot','ab']]];
+
+let S={pts:0,streak:0,seen:{}};
+try{const x=localStorage.getItem('buero-profi');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem('buero-profi',JSON.stringify(S))}catch(e){}};
+const R=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const app=document.getElementById('app');
+let V='home',st={};
+const win=(id,p)=>{S.pts+=p;S.streak++;S.seen[id]=1;save()};
+const lose=()=>{S.streak=0;save()};
+function say(id){try{const u=new SpeechSynthesisUtterance(byId[id].t);u.lang='de-DE';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const head=t=>`<header><button class="back" onclick="go('home')">‹ Start</button><b>${t}</b><span class="pts">${S.pts} P.</span></header>`;
+const helpList=ids=>`<div class="help">${ids.map(i=>`<p><b>${byId[i].t}</b> <button class="link" onclick="say('${i}')" aria-label="Vorlesen">🔊</button><br>${byId[i].p}</p>`).join('')}</div>`;
+const fb=(ok,id,next)=>{const d=byId[id];return `<div class="fb ${ok?'ok':'no'}"><span class="stamp">${ok?'Erledigt ✓':'Nicht ganz'}</span><p><b>${d.t}</b>: ${d.p}</p><p class="mute">Beispiel: ${d.e}${d.w?'<br>Wortbausteine: '+d.w:''}</p><button class="btn" onclick="${next}">Weiter</button></div>`};
+const end=(ok,n)=>`${head('Geschafft')}<div class="end"><h2>Runde geschafft</h2><p>${ok} von ${n} richtig. Die Begriffe stehen jetzt in deinem Wörterbuch.</p><button class="btn" onclick="go(V)">Noch eine Runde</button><br><button class="link" onclick="go('home')">Zurück zum Start</button></div>`;
+
+function init(v){
+ if(v==='sim')st={i:0,a:null,help:false,ok:0,o:shuf(SIM[0][3])};
+ if(v==='guess'){st={q:shuf(D).slice(0,6),i:0,ok:0};setG()}
+ if(v==='mem'){const p=shuf(D).slice(0,6);st={c:shuf(p.flatMap(d=>[{id:d.id,x:d.t,k:'t'},{id:d.id,x:d.p,k:'p'}])),open:[],m:{},moves:0,lock:false}}
+ if(v==='ord')st={s:null};
+ if(v==='test')initT();
+}
+function setG(){const d=st.q[st.i];st.o=shuf([d,...shuf(D.filter(x=>x!==d)).slice(0,3)]).map(x=>x.id);st.h=0;st.w=[];st.res=null}
+function go(v){V=v;init(v);draw();window.scrollTo(0,0)}
+function draw(){app.innerHTML=views[V]()}
+
+/* Büro-Simulation */
+function pickS(id){if(st.a!==null)return;const s=SIM[st.i];st.a=id;if(id===s[1]){st.ok++;win(id,10)}else lose();draw()}
+function nextS(){st.i++;st.a=null;st.help=false;if(st.i<SIM.length)st.o=shuf(SIM[st.i][3]);draw()}
+/* Wer bin ich? */
+function pickG(id){if(st.res)return;const d=st.q[st.i];if(id===d.id){st.res='ok';st.ok++;win(id,[6,4,2][st.h])}else{st.w.push(id);lose();if(st.h<2)st.h++;else st.res='fail'}draw()}
+function hintG(){if(st.h<2){st.h++;draw()}}
+function nextG(){st.i++;if(st.i<st.q.length)setG();draw()}
+/* Memory */
+function closeM(){st.open=[];st.lock=false;draw()}
+function flip(i){if(st.lock){st.open=[];st.lock=false}if(st.m[st.c[i].id]||st.open.includes(i)){draw();return}st.open.push(i);if(st.open.length===2){st.moves++;const[a,b]=st.open;if(st.c[a].id===st.c[b].id){st.m[st.c[a].id]=1;win(st.c[a].id,5);st.open=[]}else{st.lock=true;lose()}}draw()}
+/* Reihenfolge */
+function startO(i){const o=SEQ[i].o,f=R(o);st={s:i,line:[f],pool:shuf(o.filter(x=>x!==f)),res:null,ok:0,n:o.length-1,help:false}}
+function pickO(k){if(st.res)return;const o=SEQ[st.s].o,c=st.pool[0],right=st.line.filter(x=>o.indexOf(x)<o.indexOf(c)).length;if(k===right){st.line.splice(k,0,c);st.ok++;win(c,8);st.res='ok'}else{lose();st.res='no';st.right=right}draw()}
+function nextO(){st.pool.shift();st.res=null;st.help=false;draw()}
+
+/* Wissens-Check (Vor- und Nachtest) */
+const TEST=['anfrage','angebot','bestellung','ab','lieferschein','rechnung','ziel','erinnerung','mahnung','gutschrift'];
+const SELF=['Ich verstehe die Fachbegriffe, die im Büro vorkommen.','Ich traue mir zu, Fachbegriffe in Gesprächen oder E-Mails richtig zu benutzen.'];
+const avg=a=>(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1).replace('.',',');
+function setT(){const d=byId[st.q[st.i]];st.o=shuf([d,...shuf(D.filter(x=>x!==d)).slice(0,3)]).map(x=>x.id)}
+function initT(){const k=S.pre?(S.post?'done':'post'):'pre';st={k,ph:k==='done'?'res':'self',self:[0,0],i:0,ok:0,q:shuf(TEST)};setT()}
+function selfT(i,v){st.self[i]=v;draw()}
+function startQ(){st.ph='quiz';draw()}
+function pickT(id){if(id===st.q[st.i])st.ok++;st.i++;if(st.i>=st.q.length){S[st.k]={ok:st.ok,self:st.self.slice()};save();st.ph='res'}else setT();draw()}
+function resetT(){S.pre=null;S.post=null;save();go('test')}
+const expT=()=>{const a=S.pre,b=S.post;return ['GrowYourKnow - Office Edition: Ergebnis von Vortest und Nachtest','Richtige Antworten: '+a.ok+' von '+TEST.length+' (vorher), '+b.ok+' von '+TEST.length+' (nachher)',...SELF.map((s,i)=>'Selbsteinschätzung „'+s+'“: '+a.self[i]+' (vorher), '+b.self[i]+' (nachher)')].join('\n')};
+function copyT(){const el=document.getElementById('exp');el.select();try{navigator.clipboard.writeText(el.value).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(x){}}}
+const cmp=()=>{const a=S.pre,b=S.post,dl=b.ok-a.ok;return `<div class="end"><h2>Dein Lernfortschritt</h2></div><div class="mail"><b>Richtige Antworten</b><p>Vorher: ${a.ok} von ${TEST.length}<br>Nachher: ${b.ok} von ${TEST.length}<br>${dl>0?'Das sind '+dl+' mehr.':dl===0?'Das ist gleich geblieben.':'Das sind '+(-dl)+' weniger.'}</p></div><div class="mail"><b>Selbsteinschätzung (1 bis 5)</b><p>Vorher: Durchschnitt ${avg(a.self)}<br>Nachher: Durchschnitt ${avg(b.self)}</p></div><button class="btn" onclick="st.exp=!st.exp;draw()">Ergebnis als Text anzeigen</button>${st.exp?`<textarea id="exp" readonly rows="6" style="width:100%;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink);font:inherit">${expT()}</textarea><br><button class="link" onclick="copyT()">In die Zwischenablage kopieren</button>`:''}<br><button class="link" onclick="resetT()">Tests zurücksetzen</button>`};
+
+const views={
+home:()=>`<section class="hero"><h1>GrowYourKnow - Office Edition</h1><p>Lerne Fachbegriffe, indem du sie benutzt. Eine Runde dauert nur ein paar Minuten.</p><div class="stats"><span><b>${S.pts}</b> Punkte</span><span><b>${S.streak}</b> richtig in Folge</span><span><b>${Object.keys(S.seen).length}/${D.length}</b> Begriffe gelernt</span></div></section>
+<nav class="modes">${[['test','📝',S.pre?(S.post?'Dein Lernfortschritt':'Nachtest'):'Vortest',S.pre?(S.post?'Vergleiche Vortest und Nachtest.':'Dieselben zehn Begriffe wie vorher: Was hat sich verändert?'):'Starte mit einem kurzen Check: Selbsteinschätzung und zehn Begriffe.'],['sim','✉️','Büro-Simulation','Bearbeite den Posteingang einer Fahrradfirma.'],['guess','🕵️','Wer bin ich?','Errate den Begriff anhand von Hinweisen.'],['mem','🃏','Begriffsmemory','Finde Begriff und passende Erklärung.'],['ord','🔢','Reihenfolge','Bring die Schritte in die richtige Reihenfolge.'],['gl','📖','Mein Wörterbuch','Alle Begriffe zum Nachschlagen.']].map(m=>`<button class="mode" onclick="go('${m[0]}')"><span class="ic">${m[1]}</span><span><b>${m[2]}</b><br><small>${m[3]}</small></span></button>`).join('')}</nav>
+<p class="foot">Prototyp für den Hackathon. Die Begriffe sollten mit der Lehrkraft abgestimmt werden.</p>`,
+
+sim:()=>{if(st.i>=SIM.length)return end(st.ok,SIM.length);const s=SIM[st.i],done=st.a!==null;
+return head('Posteingang')+`<div class="mail"><small>Nachricht ${st.i+1} von ${SIM.length}</small><p>${s[0]}</p><b>${s[2]}</b></div>
+<div class="opts">${st.o.map(id=>`<button class="opt ${done?(id===s[1]?'right':id===st.a?'wrong':''):''}" ${done?'disabled':''} onclick="pickS('${id}')">${byId[id].t}</button>`).join('')}</div>
+${done?fb(st.a===s[1],s[1],'nextS()'):`<button class="link" onclick="st.help=!st.help;draw()">💡 Hilfe (kostet keine Punkte)</button>${st.help?helpList(st.o):''}`}`},
+
+guess:()=>{if(st.i>=st.q.length)return end(st.ok,st.q.length);const d=st.q[st.i],res=st.res;
+return head('Wer bin ich?')+`<p class="mute">Begriff ${st.i+1} von ${st.q.length}. Je früher du ihn errätst, desto mehr Punkte gibt es.</p>
+${d.h.slice(0,st.h+1).map(h=>`<div class="hint">${h}</div>`).join('')}
+<div class="opts">${st.o.map(id=>`<button class="opt ${res?(id===d.id?'right':''):st.w.includes(id)?'wrong':''}" ${res||st.w.includes(id)?'disabled':''} onclick="pickG('${id}')">${byId[id].t}</button>`).join('')}</div>
+${res?fb(res==='ok',d.id,'nextG()'):(st.h<2?'<button class="link" onclick="hintG()">Noch ein Hinweis</button>':'')}`},
+
+mem:()=>{const all=Object.keys(st.m).length===6;
+return head('Begriffsmemory')+`<p class="mute">Finde zu jedem Begriff die passende Erklärung. Züge: ${st.moves}</p>${st.lock?'<p>Kein Treffer. Lies in Ruhe und tippe dann auf „Weiter“ oder direkt auf die nächste Karte.</p><button class="btn" onclick="closeM()">Weiter</button>':''}<div class="grid">${st.c.map((c,i)=>{const up=st.open.includes(i),dn=st.m[c.id];return `<button class="card ${dn?'done':up?'up':''}" onclick="flip(${i})" aria-label="Karte ${i+1}">${dn||up?(c.k==='t'?'<b>'+c.x+'</b>':c.x):'?'}</button>`}).join('')}</div>
+${all?`<div class="end"><h2>Alle Paare gefunden</h2><p>In ${st.moves} Zügen.</p><button class="btn" onclick="go('mem')">Noch eine Runde</button></div>`:''}`},
+
+ord:()=>{if(st.s===null)return head('Reihenfolge')+`<p class="mute">Wähle einen Ablauf. Du bekommst nacheinander Begriffe und ordnest sie an die richtige Stelle ein.</p><div class="opts">${SEQ.map((s,i)=>`<button class="opt" onclick="startO(${i});draw()">${s.t}</button>`).join('')}</div>`;
+const o=SEQ[st.s].o;
+if(!st.pool.length)return head('Reihenfolge')+`<div class="end"><h2>Ablauf komplett</h2><p>${st.ok} von ${st.n} richtig eingeordnet.</p></div><div class="line">${o.map((id,i)=>`<div class="chip">${i+1}. ${byId[id].t}</div>`).join('')}</div><button class="btn" onclick="go('ord')">Anderen Ablauf wählen</button>`;
+const c=st.pool[0],d=byId[c],res=st.res;
+const line=st.line.map((id,i)=>(res?'':`<button class="slot" onclick="pickO(${i})">hier einordnen</button>`)+`<div class="chip">${i+1}. ${byId[id].t}</div>`).join('')+(res?'':`<button class="slot" onclick="pickO(${st.line.length})">hier einordnen</button>`);
+const note=res==='no'?`<p>Richtig wäre: ${st.right===0?'ganz am Anfang':'nach „'+byId[st.line[st.right-1]].t+'“'}.</p>`:'';
+return head('Reihenfolge')+`<p class="mute">${SEQ[st.s].t}</p><div class="mail"><small>Wohin gehört dieser Begriff?</small><p><b>${d.t}</b></p></div>
+${res?'':`<button class="link" onclick="st.help=!st.help;draw()">💡 Hilfe (kostet keine Punkte)</button>${st.help?helpList([c]):''}`}
+<div class="line">${line}</div>${note}${res?fb(res==='ok',c,'nextO()'):''}`},
+
+test:()=>{const t=head('Wissens-Check');
+if(st.ph==='self')return t+`<p class="mute">${st.k==='pre'?'Vortest':'Nachtest'}, Teil 1 von 2. Wie schätzt du dich ein? 1 heißt „trifft gar nicht zu“, 5 heißt „trifft voll zu“. Deine Antworten bleiben auf diesem Gerät gespeichert.</p>${SELF.map((s,i)=>`<div class="mail"><p>${s}</p><div class="scale">${[1,2,3,4,5].map(v=>`<button class="sc ${st.self[i]===v?'on':''}" onclick="selfT(${i},${v})">${v}</button>`).join('')}</div></div>`).join('')}<button class="btn" ${st.self.includes(0)?'disabled':''} onclick="startQ()">Weiter zu den Fragen</button>`;
+if(st.ph==='quiz'){const d=byId[st.q[st.i]];return t+`<p class="mute">Teil 2 von 2. Frage ${st.i+1} von ${st.q.length}. Ohne Hilfe, raten ist erlaubt, aber „Weiß ich nicht“ ist auch okay.</p><div class="mail"><small>Welcher Begriff passt zu dieser Erklärung?</small><p>${d.p}</p></div><div class="opts">${st.o.map(id=>`<button class="opt" onclick="pickT('${id}')">${byId[id].t}</button>`).join('')}<button class="opt skip" onclick="pickT('x')">Weiß ich nicht</button></div>`}
+if(st.k==='pre')return t+`<div class="end"><h2>Vortest gespeichert</h2><p>Du hast ${S.pre.ok} von ${TEST.length} Begriffen richtig. Spiel jetzt ein paar Runden. Danach machst du denselben Test noch einmal und siehst, was sich verändert hat.</p><button class="btn" onclick="go('home')">Zu den Spielen</button></div>`;
+return t+cmp()},
+
+gl:()=>head('Mein Wörterbuch')+`<p class="mute">Begriffe mit ✓ hast du schon einmal richtig gelöst.</p>${D.map(d=>`<details><summary>${S.seen[d.id]?'✓ ':''}${d.t}</summary><p>${d.p}</p><p class="mute">Beispiel: ${d.e}${d.w?'<br>Wortbausteine: '+d.w:''}<br>Niederländisch: ${d.nl}</p><button class="link" onclick="say('${d.id}')">🔊 Anhören</button></details>`).join('')}`
+};
+draw();
+</script>
+</body>
+</html>
